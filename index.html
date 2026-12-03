@@ -202,9 +202,12 @@
         border:1px solid var(--border);
         font-family:'Inter',sans-serif;
         white-space:nowrap;flex-shrink:0;
-        pointer-events:none;
+        cursor:pointer;
         transition:color .15s,border-color .15s;
+        touch-action:manipulation;-webkit-tap-highlight-color:transparent;
     }
+    .expand-btn:hover{color:var(--text);border-color:var(--muted);}
+    .expand-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent);}
     .subj-header.open .expand-btn{color:var(--muted);border-color:var(--border);}
     .gc-none{display:none!important;}
 
@@ -558,7 +561,7 @@ function buildSubject(s) {
 
     const hdr = document.createElement('div');
     hdr.className = 'subj-header'; hdr.id = `sh${s.id}`;
-    hdr.setAttribute('role','button'); hdr.setAttribute('tabindex','0');
+    hdr.setAttribute('role','button'); hdr.setAttribute('tabindex','-1');
     hdr.onclick = (e) => {
         if (e.target.closest('.subj-mid')) return; // let input handle its own clicks
         toggleSubject(s.id);
@@ -580,7 +583,9 @@ function buildSubject(s) {
             <span class="mid-label">/20</span>
         </div>
         <span class="grade-chip gc-none" id="gc${s.id}"></span>
-        <span class="expand-btn" id="eb${s.id}">+ Add</span>`;
+        <button class="expand-btn" id="eb${s.id}"
+            onclick="event.stopPropagation();toggleSubject(${s.id})"
+            type="button">+ Add</button>`;
 
     const body = document.createElement('div');
     body.className = 'subj-body'; body.id = `sb${s.id}`;
